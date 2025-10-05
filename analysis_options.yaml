@@ -1,0 +1,12 @@
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+
+# Recommended lints for Flutter apps, packages, and plugins.
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # Customize lint rules here
+    # Uncomment or add rules as needed
+    # avoid_print: false
+    # prefer_single_quotes: true
