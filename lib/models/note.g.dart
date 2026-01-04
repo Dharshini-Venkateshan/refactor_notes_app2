@@ -10,8 +10,10 @@ _$NoteImpl _$$NoteImplFromJson(Map<String, dynamic> json) => _$NoteImpl(
       id: json['id'] as String,
       title: json['title'] as String,
       content: json['content'] as String,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      userId: json['userId'] as String,
+      createdAt: DateTime.parse(json['created_at'] as String),
+      userId: json['user_id'] as String,
+      isPinned: json['is_pinned'] as bool? ?? false,
+      color: json['color'] as String? ?? '#ffffffff',
     );
 
 Map<String, dynamic> _$$NoteImplToJson(_$NoteImpl instance) =>
@@ -19,6 +21,8 @@ Map<String, dynamic> _$$NoteImplToJson(_$NoteImpl instance) =>
       'id': instance.id,
       'title': instance.title,
       'content': instance.content,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'userId': instance.userId,
+      'created_at': instance.createdAt.toIso8601String(),
+      'user_id': instance.userId,
+      'is_pinned': instance.isPinned,
+      'color': instance.color,
     };

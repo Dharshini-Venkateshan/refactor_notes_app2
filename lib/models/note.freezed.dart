@@ -23,8 +23,13 @@ mixin _$Note {
   String get id => throw _privateConstructorUsedError;
   String get title => throw _privateConstructorUsedError;
   String get content => throw _privateConstructorUsedError;
+  @JsonKey(name: 'created_at')
   DateTime get createdAt => throw _privateConstructorUsedError;
+  @JsonKey(name: 'user_id')
   String get userId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_pinned')
+  bool get isPinned => throw _privateConstructorUsedError;
+  String get color => throw _privateConstructorUsedError;
 
   /// Serializes this Note to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -44,8 +49,10 @@ abstract class $NoteCopyWith<$Res> {
       {String id,
       String title,
       String content,
-      DateTime createdAt,
-      String userId});
+      @JsonKey(name: 'created_at') DateTime createdAt,
+      @JsonKey(name: 'user_id') String userId,
+      @JsonKey(name: 'is_pinned') bool isPinned,
+      String color});
 }
 
 /// @nodoc
@@ -68,6 +75,8 @@ class _$NoteCopyWithImpl<$Res, $Val extends Note>
     Object? content = null,
     Object? createdAt = null,
     Object? userId = null,
+    Object? isPinned = null,
+    Object? color = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -90,6 +99,14 @@ class _$NoteCopyWithImpl<$Res, $Val extends Note>
           ? _value.userId
           : userId // ignore: cast_nullable_to_non_nullable
               as String,
+      isPinned: null == isPinned
+          ? _value.isPinned
+          : isPinned // ignore: cast_nullable_to_non_nullable
+              as bool,
+      color: null == color
+          ? _value.color
+          : color // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -105,8 +122,10 @@ abstract class _$$NoteImplCopyWith<$Res> implements $NoteCopyWith<$Res> {
       {String id,
       String title,
       String content,
-      DateTime createdAt,
-      String userId});
+      @JsonKey(name: 'created_at') DateTime createdAt,
+      @JsonKey(name: 'user_id') String userId,
+      @JsonKey(name: 'is_pinned') bool isPinned,
+      String color});
 }
 
 /// @nodoc
@@ -126,6 +145,8 @@ class __$$NoteImplCopyWithImpl<$Res>
     Object? content = null,
     Object? createdAt = null,
     Object? userId = null,
+    Object? isPinned = null,
+    Object? color = null,
   }) {
     return _then(_$NoteImpl(
       id: null == id
@@ -148,6 +169,14 @@ class __$$NoteImplCopyWithImpl<$Res>
           ? _value.userId
           : userId // ignore: cast_nullable_to_non_nullable
               as String,
+      isPinned: null == isPinned
+          ? _value.isPinned
+          : isPinned // ignore: cast_nullable_to_non_nullable
+              as bool,
+      color: null == color
+          ? _value.color
+          : color // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -159,8 +188,10 @@ class _$NoteImpl implements _Note {
       {required this.id,
       required this.title,
       required this.content,
-      required this.createdAt,
-      required this.userId});
+      @JsonKey(name: 'created_at') required this.createdAt,
+      @JsonKey(name: 'user_id') required this.userId,
+      @JsonKey(name: 'is_pinned') this.isPinned = false,
+      this.color = '#ffffffff'});
 
   factory _$NoteImpl.fromJson(Map<String, dynamic> json) =>
       _$$NoteImplFromJson(json);
@@ -172,13 +203,21 @@ class _$NoteImpl implements _Note {
   @override
   final String content;
   @override
+  @JsonKey(name: 'created_at')
   final DateTime createdAt;
   @override
+  @JsonKey(name: 'user_id')
   final String userId;
+  @override
+  @JsonKey(name: 'is_pinned')
+  final bool isPinned;
+  @override
+  @JsonKey()
+  final String color;
 
   @override
   String toString() {
-    return 'Note(id: $id, title: $title, content: $content, createdAt: $createdAt, userId: $userId)';
+    return 'Note(id: $id, title: $title, content: $content, createdAt: $createdAt, userId: $userId, isPinned: $isPinned, color: $color)';
   }
 
   @override
@@ -191,13 +230,16 @@ class _$NoteImpl implements _Note {
             (identical(other.content, content) || other.content == content) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
-            (identical(other.userId, userId) || other.userId == userId));
+            (identical(other.userId, userId) || other.userId == userId) &&
+            (identical(other.isPinned, isPinned) ||
+                other.isPinned == isPinned) &&
+            (identical(other.color, color) || other.color == color));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, title, content, createdAt, userId);
+  int get hashCode => Object.hash(
+      runtimeType, id, title, content, createdAt, userId, isPinned, color);
 
   /// Create a copy of Note
   /// with the given fields replaced by the non-null parameter values.
@@ -220,8 +262,10 @@ abstract class _Note implements Note {
       {required final String id,
       required final String title,
       required final String content,
-      required final DateTime createdAt,
-      required final String userId}) = _$NoteImpl;
+      @JsonKey(name: 'created_at') required final DateTime createdAt,
+      @JsonKey(name: 'user_id') required final String userId,
+      @JsonKey(name: 'is_pinned') final bool isPinned,
+      final String color}) = _$NoteImpl;
 
   factory _Note.fromJson(Map<String, dynamic> json) = _$NoteImpl.fromJson;
 
@@ -232,9 +276,16 @@ abstract class _Note implements Note {
   @override
   String get content;
   @override
+  @JsonKey(name: 'created_at')
   DateTime get createdAt;
   @override
+  @JsonKey(name: 'user_id')
   String get userId;
+  @override
+  @JsonKey(name: 'is_pinned')
+  bool get isPinned;
+  @override
+  String get color;
 
   /// Create a copy of Note
   /// with the given fields replaced by the non-null parameter values.

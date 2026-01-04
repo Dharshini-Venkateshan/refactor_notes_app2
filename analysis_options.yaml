@@ -1,12 +1,8 @@
-# This file configures the analyzer, which statically analyzes Dart code to
-# check for errors, warnings, and lints.
+# Analyzer configuration for the Flutter Notes App (Week 11)
 
-# Recommended lints for Flutter apps, packages, and plugins.
-include: package:flutter_lints/flutter.yaml
+include: package:very_good_analysis/analysis_options.yaml
 
 linter:
   rules:
-    # Customize lint rules here
-    # Uncomment or add rules as needed
+    # Optional overrides
     # avoid_print: false
-    # prefer_single_quotes: true
